@@ -5,10 +5,10 @@ sane-backends (1.0.27-1~experimental4) experimental; urgency=medium
     - Add override_dh_autoreconf to prevent removal of libtool.m4
       (Closes: #887032).
     - Remove outdated configure parameter --enable-translations.
-    - Add configure parameter --enable-parport-directio for better parallel
-      port handling.
+    - Add configure parameter --enable-parport-directio
+      for better parallel port handling.
     - Rename configure parameter --with-docdir to --docdir.
-    - Correct the source directory to get backend-writing.txt.
+    - Fix source directory for backend-writing.txt.
   * debian/copyright:
     - Use secure copyright format URI.
   * Migrate to debhelper 11:
