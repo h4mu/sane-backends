@@ -1,12 +1,12 @@
 Source: sane-backends
 Section: graphics
 Priority: optional
-Maintainer: Jörg Frings-Fürst <debian@jff-webhosting.net>
-Standards-Version: 4.1.1
+Maintainer: Jörg Frings-Fürst <debian@jff.email>
+Standards-Version: 4.1.4
 Build-Depends:
  autoconf,
  chrpath,
- debhelper (>= 10),
+ debhelper (>= 11),
  gettext,
  libavahi-client-dev,
  libcam-dev [kfreebsd-any],
@@ -15,6 +15,7 @@ Build-Depends:
  libieee1284-3-dev [!hurd-i386],
  libjpeg-dev,
  libltdl3-dev,
+ libsnmp-dev,
  libsystemd-dev [linux-any],
  libtiff-dev,
  libusb-1.0-0-dev,
