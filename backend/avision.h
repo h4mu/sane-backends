@@ -670,6 +670,7 @@ typedef struct command_set_window_window
 	uint8_t line_width_msb;
 	uint8_t line_count_msb;
 	uint8_t background_lines;
+	uint8_t single_sheet_scan; /* from Kodak SVT tool */
       } normal;
 
       struct {
