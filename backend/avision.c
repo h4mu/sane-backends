@@ -132,6 +132,7 @@
 #include <sys/time.h>
 
 #include <math.h>
+#include <regex.h>
 
 #define BACKEND_NAME avision
 #define BACKEND_BUILD 297 /* avision backend BUILD version */
@@ -2377,21 +2378,39 @@ add_source_mode (Avision_Device* dev, source_mode mode, SANE_String name)
 static source_mode
 match_source_mode (Avision_Device* dev, SANE_String name)
 {
-  int i;
+  int i, match = -1;
+  regex_t regex;
 
   DBG (3, "match_source_mode: \"%s\"\n", name);
 
+  regcomp(&regex, name, REG_ICASE);
+
   for (i = 0; i < AV_SOURCE_MODE_LAST; ++i)
     {
-      if (dev->source_list [i] != 0 && strcmp (dev->source_list [i], name) == 0) {
-	DBG (3, "match_source_mode: found at %d mode: %d\n",
-	     i, dev->source_list_num [i]);
-	return dev->source_list_num [i];
+      if (dev->source_list [i] == 0)
+        continue;
+      if (regexec(&regex, dev->source_list [i], 0, NULL, 0) == 0) {
+        DBG (3, "match_source_mode: found possible match at %d mode: %d\n",
+             i, dev->source_list_num [i]);
+        if (match >= 0) {
+          DBG (3, "match_source_mode: found second match at %d. abort.\n", i);
+          match = -1;
+          break;
+        }
+        match = i;
       }
     }
 
+  regfree(&regex);
+
+  if (match >= 0) {
+    DBG (3, "match_source_mode: found at %d mode: %d\n",
+         match, dev->source_list_num [match]);
+    return dev->source_list_num [match];
+  }
+
   DBG (3, "match_source_mode: source mode invalid\n");
-  return AV_NORMAL;
+  return SANE_STATUS_INVAL;
 }
 
 static source_mode_dim
@@ -6331,8 +6350,6 @@ init_options (Avision_Scanner* s)
   s->opt[OPT_SOURCE].desc = SANE_DESC_SCAN_SOURCE;
   s->opt[OPT_SOURCE].type = SANE_TYPE_STRING;
   s->opt[OPT_SOURCE].size = max_string_size(dev->source_list);
-  s->opt[OPT_SOURCE].constraint_type = SANE_CONSTRAINT_STRING_LIST;
-  s->opt[OPT_SOURCE].constraint.string_list = &dev->source_list[0];
   s->val[OPT_SOURCE].s = strdup(dev->source_list[0]);
   s->source_mode = match_source_mode (dev, s->val[OPT_SOURCE].s);
   s->source_mode_dim = match_source_mode_dim (s->source_mode);
@@ -8200,6 +8217,8 @@ sane_control_option (SANE_Handle handle, SANE_Int option,
 	  }
 	  s->val[option].s = strdup(val);
 	  s->source_mode = match_source_mode (dev, s->val[option].s);
+	  if ((SANE_Status) s->source_mode == SANE_STATUS_INVAL)
+	    return SANE_STATUS_INVAL;
 	  s->source_mode_dim = match_source_mode_dim (s->source_mode);
 
 	  /* set side-effects */
