@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebUSB SnapScan</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .control-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:disabled {
+            background-color: #ccc;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            min-height: 20px;
+        }
+        #result-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        #scanned-image {
+            max-width: 100%;
+            border: 1px solid #ccc;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebUSB SnapScan</h1>
+
+    <div class="control-group">
+        <label for="firmware-file">1. Select Firmware File (.bin)</label>
+        <input type="file" id="firmware-file" accept=".bin">
+    </div>
+
+    <div class="control-group">
+        <label for="scan-mode">2. Scan Mode</label>
+        <select id="scan-mode">
+            <option value="color">Color</option>
+            <option value="gray">Grayscale</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <label for="scan-dpi">3. Resolution (DPI)</label>
+        <select id="scan-dpi">
+            <option value="100">100</option>
+            <option value="150">150</option>
+            <option value="300" selected>300</option>
+            <option value="600">600</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <button id="scan-button">Connect & Scan</button>
+    </div>
+
+    <div id="status">Ready</div>
+
+    <div id="result-container" class="hidden">
+        <h2>Scan Result</h2>
+        <img id="scanned-image" alt="Scanned result will appear here">
+        <br><br>
+        <a id="download-link" download="scan.png">
+            <button>Download Image</button>
+        </a>
+    </div>
+
+    <script src="driver.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
